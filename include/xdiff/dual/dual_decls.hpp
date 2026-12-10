@@ -33,6 +33,11 @@ void set_seeds(SeedState<T, GD, Order>& out, const state_t<T, GD>& state);
 template<typename T, typename GD, int Order>
 SeedState<T, GD, Order> make_seeds(const state_t<T, GD>& state);
 
+// out_j becomes the Dual of the j-th variable of state: the value state_j, and a derivative of 1
+// along j and 0 along the others, at every order.
+template<typename T, typename GD, int Order>
+void set_variables(dual_state_t<T, GD, Order>& out, const state_t<T, GD>& state);
+
 template<typename U, typename T>
 concept converts_to = std::constructible_from<T, U>;
 
@@ -138,7 +143,7 @@ std::ostream& operator<<(std::ostream& os, const detail::XDIFF_SEED& a){
 
 namespace xdiff{
 
-using detail::Dual, detail::Seed, detail::SeedState, detail::dual_state_t, detail::state_t, detail::set_seeds, detail::make_seeds;
+using detail::Dual, detail::Seed, detail::SeedState, detail::dual_state_t, detail::state_t, detail::set_seeds, detail::make_seeds, detail::set_variables;
 
 // The math functions as xdiff::<some_math_func> etc. 
 // The operators need no such line: argument-dependent lookup finds them.

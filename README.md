@@ -167,6 +167,20 @@ int main(){
 
 Results match analytical expressions to machine precision. Requesting derivatives beyond `Norder` triggers a compile-time error.
 
+A seed refers to the state it was made from, and becomes a `Dual` anew in every operation it enters. To differentiate at many points, make the variables once as `Dual`s, with `set_variables`, and move them by writing their values alone through `value()`, which keeps their derivatives:
+
+```cpp
+xdiff::dual_state_t<T, xdiff::StaticState<3>, 2> vars;
+xdiff::set_variables<T, xdiff::StaticState<3>, 2>(vars, state);
+
+for (const auto& point : points){
+    for (size_t i = 0; i < 3; i++){
+        vars[i].value() = point[i];
+    }
+    auto f = vars[0]*vars[1]/vars[2];
+}
+```
+
 ---
 
 ## Calling math functions: `XDIFF_USING_MATH`

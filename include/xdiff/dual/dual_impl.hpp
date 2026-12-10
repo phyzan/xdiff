@@ -335,7 +335,15 @@ public:
     }
 
     // -------------------- Accessors -------------------
-    const T& value() const {
+    const T& value() const& {
+        if constexpr (Order == 1){
+            return this->value_;
+        } else {
+            return this->value_.value();
+        }
+    }
+    
+    T& value() & {
         if constexpr (Order == 1){
             return this->value_;
         } else {
@@ -562,6 +570,14 @@ SeedState<T, GD, Order> make_seeds(const state_t<T, GD>& state){
     SeedState<T, GD, Order> seeds{};
     set_seeds<T, GD, Order>(seeds, state);
     return seeds;
+}
+
+template<typename T, typename GD, int Order>
+void set_variables(dual_state_t<T, GD, Order>& out, const state_t<T, GD>& state){
+    GD::resize_like(out, state);
+    GD::for_each([&state](Dual<T, GD, Order>& dual, const T& x){
+        dual = Seed<T, GD, Order>(x, state);
+    }, out, state);
 }
 
 
