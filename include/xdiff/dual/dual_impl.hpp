@@ -4,6 +4,7 @@
 #include "dual_decls.hpp"
 #include "../utils/lazydiff.hpp" // IWYU pragma: keep
 #include <type_traits> // IWYU pragma: keep
+#include <utility>
 
 
 namespace xdiff::detail{
@@ -347,8 +348,16 @@ public:
         return this->value_;
     }
 
-    const state_type& grad() const {
+    const state_type& grad() const& {
         return this->grad_;
+    }
+    
+    state_type& grad() & {
+        return this->grad_;
+    }
+
+    state_type&& grad() && {
+        return std::move(this->grad_);
     }
     // --------------------------------------------------
 
